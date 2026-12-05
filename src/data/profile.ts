@@ -27,7 +27,7 @@ export const profile = {
   links: {
     github: "https://github.com/usama3317-usa" as string | null,
     linkedin: "https://www.linkedin.com/in/chusama317",
-    cyberr: "https://cyberr.ai/u/Usama",
+    cyberr: "https://cyberr.ai/s/QELK96O",
     contra: "https://contra.com/usama_rasheed_3pa102im",
     upwork: "https://www.upwork.com/freelancers/~011e922324c606b0e3",
     fiverr: "https://www.fiverr.com/s/aezpjDK",
