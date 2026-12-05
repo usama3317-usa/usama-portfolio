@@ -657,7 +657,6 @@ Loopback0          3.3.3.3         up                     up`,
     explainers: [{ title: "Why isolation matters", body: "Vulnerable VMs and attack tools must never touch real networks. A host-only network gives them a private segment with no route out, so experiments can't affect anyone else." }],
     security: ["Vulnerable VMs are never exposed to the public internet."],
     evidence: [
-      img("VMware screenshot", "/images/projects/vmware-cybersecurity-home-lab/vmware-vm-library.webp", "VMware Workstation library listing the lab virtual machines", "VMware Workstation VM library: attacker, Windows, Linux, vulnerable-target and emulation VMs.", 404, 756),
       ph("VMware screenshot", "Virtual Network Editor showing VMnet1 and VMnet8 (blur host-specific details)."),
     ],
     related: ["metasploitable-vulnerable-machine-lab", "ceh-v13-practical-labs", "gns3-eve-ng-network-emulation"],
