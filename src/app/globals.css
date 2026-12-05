@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — simple light theme.
+ * White cards on a soft grey-blue canvas, slate text, emerald primary, teal-blue secondary.
+ * All text colours meet WCAG AA on white and on the canvas.
+ */
+@theme {
+  --color-canvas: #f6f8fa;
+  --color-subtle: #eef2f6;
+  --color-surface: #ffffff;
+  --color-elevated: #ffffff;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-ink: #0f172a;
+  --color-ink-2: #334155;
+  --color-ink-3: #5b6b80;
+
+  --color-brand: #047857;
+  --color-brand-strong: #065f46;
+  --color-brand-soft: #ecfdf5;
+  --color-accent: #0e7490;
+  --color-accent-strong: #155e75;
+  --color-accent-soft: #ecfeff;
+
+  /* Domain colours */
+  --color-d-security: #047857;
+  --color-d-soc: #0f766e;
+  --color-d-network: #0e7490;
+  --color-d-cloud: #1d4ed8;
+  --color-d-linux: #475569;
+  --color-d-ai: #6d28d9;
+  --color-d-software: #b45309;
+
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-lift: 0 4px 8px -2px rgb(15 23 42 / 0.06), 0 14px 32px -8px rgb(15 23 42 / 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: #bbf7d0;
+    color: #0f172a;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Fine engineering grid used behind the hero and page headers */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  /* Card surface with a hairline top highlight */
+  .surface-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+  }
+  .page-enter {
+    animation: page-fade 0.35s ease-out both;
+  }
+  .prose-tech p + p {
+    margin-top: 1rem;
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
